@@ -1,0 +1,62 @@
+:root {
+    --shader-size: 600px;
+    --specular-1: #c04f15;
+    --specular-2: #ff2121;
+    --specular-3: #fffd4e;
+    --animation-duration: 5s;
+}
+
+.card {
+    position: relative
+}
+
+.shader {
+    position: absolute;
+    inset: 0;
+    width: var(--shader-size);
+    height: var(--shader-size);
+    overflow: hidden;
+    backface-visibility: hidden
+}
+
+.shader img {
+    width: 600px;
+}
+
+.shader__layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000
+}
+
+.mask {
+    background-image: url(./tabby.png);
+    background-size: 600px auto;
+    mix-blend-mode: multiply
+}
+
+@property --angle {
+    inherits: false;
+    initial-value: 0deg;
+    syntax: "<angle>"
+}
+
+.specular {
+    --angle: 0deg;
+    background: conic-gradient(from var(--angle) at center left,
+            var(--specular-1),
+            var(--specular-2),
+            var(--specular-3),
+            var(--specular-1));
+    mix-blend-mode: color-dodge;
+    animation: spin var(--animation-duration) infinite linear;
+}
+
+@keyframes spin {
+    to {
+        --angle: 360deg
+    }
+}
